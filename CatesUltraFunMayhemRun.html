@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cate's UltraFun Mayhem Run</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #d84315, #ff7043);
+            color: white;
+            font-family: "Trebuchet MS", Arial, sans-serif;
+            text-align: center;
+        }
+
+        header {
+            padding: 70px 20px 30px;
+        }
+
+        h1 {
+            font-size: 3.2em;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-size: 1.6em;
+            font-weight: normal;
+            margin-top: 0;
+            opacity: 0.9;
+        }
+
+        .countdown {
+            margin: 30px auto;
+            font-size: 1.4em;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.15);
+            display: inline-block;
+            padding: 15px 25px;
+            border-radius: 12px;
+        }
+
+        main {
+            padding: 40px 20px;
+            max-width: 750px;
+            margin: 0 auto;
+            font-size: 1.15em;
+            line-height: 1.7;
+        }
+
+        .signup {
+            margin-top: 50px;
+            padding: 30px 20px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 16px;
+        }
+
+        .signup h3 {
+            margin-top: 0;
+            font-size: 1.8em;
+        }
+
+        input[type="email"] {
+            padding: 12px;
+            width: 260px;
+            max-width: 80%;
+            border-radius: 8px;
+            border: none;
+            font-size: 1em;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1em;
+            background-color: white;
+            color: #d84315;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #ffe0d6;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding-bottom: 30px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Cate's UltraFun Mayhem Run</h1>
+    <h2>Date TBD</h2>
+
+    <div class="countdown">
+        Race reveal in: <span id="timer">Loading...</span>
+    </div>
+</header>
+
+<main>
+    <p>
+        The format of this race will be released on <strong>January 1st</strong>.
+        Expect chaos, creativity, questionable decisions, and a whole lot of fun.
+        Stay tuned for updates.
+    </p>
+
+    <div class="signup">
+        <h3>Get Updates</h3>
+        <p>Sign up to receive race details when the mayhem is revealed.</p>
+
+        <form>
+            <input type="email" placeholder="your email address" required>
+            <button type="submit">Notify Me</button>
+        </form>
+    </div>
+</main>
+
+<footer>
+    © Cate's UltraFun Mayhem Run
+</footer>
+
+<script>
+    const countdownDate = new Date("January 1, 2026 00:00:00").getTime();
+
+    const timer = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = countdownDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("timer").innerHTML =
+            days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+
+        if (distance < 0) {
+            clearInterval(timer);
+            document.getElementById("timer").innerHTML = "REVEALED!";
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>
